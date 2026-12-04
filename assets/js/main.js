@@ -12,41 +12,11 @@
     burger.setAttribute('aria-expanded', open);
   });
 
-  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Las tarjetas de una misma fila aparecen una detrás de otra
-  document.querySelectorAll('.reveal').forEach(el => {
-    const hermanos = [...el.parentElement.children].filter(h => h.classList.contains('reveal'));
-    const n = hermanos.indexOf(el);
-    if (hermanos.length > 1 && n > 0 && !quieto) {
-      el.style.transitionDelay = `${Math.min(n, 5) * 90}ms`;
-      // al terminar, quitamos el retraso para que el efecto al pasar el ratón sea inmediato
-      el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; }, { once: true });
-    }
-  });
-
-  // Cifras que cuentan desde 0
-  const contar = b => {
-    const nodo = [...b.childNodes].find(t => t.nodeType === 3 && /^\s*\d+\s*$/.test(t.textContent));
-    if (!nodo || quieto || b.dataset.contado) return;
-    b.dataset.contado = '1'; // que no se cuente dos veces
-    const fin = +nodo.textContent.trim(), t0 = performance.now(), dur = 1400;
-    const paso = t => {
-      const p = Math.min((t - t0) / dur, 1);
-      nodo.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) setTimeout(() => paso(performance.now()), 30);
-    };
-    nodo.textContent = '0'; paso(t0);
-    setTimeout(() => { nodo.textContent = fin; }, dur + 200); // por si el navegador pausa la animación
-  };
-
   // Aparición suave al hacer scroll
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add('in'); io.unobserve(e.target);
-    e.target.querySelectorAll('.cifra b').forEach(contar);
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: .12 });
-  document.querySelectorAll('.reveal, .pasos-lista, .cifras').forEach(el => io.observe(el));
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   // Barra de valoración del inicio → lleva los datos al formulario de contacto
   const valora = document.querySelector('#valora');
