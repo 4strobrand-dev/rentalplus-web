@@ -5,7 +5,6 @@ Inicio con banner a pantalla completa (foto aérea de Madrid al atardecer, menú
 **Estilo v3 (menos genérico):** fondo claro con toques melocotón, personajes 3D ilustrados (Gemini), tarjetas con círculos de icono de colores, método en 5 pasos numerados, «¿Por qué elegir RentalPlus?» con ilustración y franja naranja de llamada a la acción. Las páginas interiores tienen un banner claro con el texto a la izquierda y una ilustración 3D a la derecha.
 Todas las fotos e ilustraciones son nuevas, generadas con Gemini. Cada foto tiene una escena y unos colores distintos (fondo azul marino, calle de Madrid, puerta verde, fondo terracota, parque, armario de llaves) para que no parezcan la misma; las versiones anteriores están en `fotos-gemini/anteriores/`.
 En Planes se ven las 5 cosas principales y los extras del Premium; el resto se despliega con «Ver los 13 servicios más incluidos».
-Microanimaciones: tarjetas que entran una detrás de otra, cifras que cuentan desde 0, ilustraciones que flotan, iconos que se mueven al pasar el ratón, brillo en los botones naranjas, subrayado en el menú y onda en el botón de WhatsApp. Si el visitante tiene activado «reducir movimiento» en su equipo, todo se queda quieto.
 Colores: azul marino `#13294B` + el naranja del logo `#F76F31`, sobre fondo claro.
 **Se eliminó todo lo turístico**: la página Turístico, la tarjeta del Inicio y las frases que lo mencionaban.
 
@@ -58,3 +57,9 @@ Ya incluye título y descripción propios en cada página, `lang="es"`, un h1 po
 - [ ] **Textos legales:** política de privacidad y aviso legal.
 - [ ] **Reseñas reales:** no se pusieron testimonios inventados. Cuando haya reseñas de Google, se añade una sección.
 - [ ] Decidir si el enlace «Área de clientes» se queda en el menú.
+
+## Demo en GitHub
+
+- Repositorio público: https://github.com/4strobrand-dev/rentalplus-web
+- Vista previa (GitHub Pages): https://4strobrand-dev.github.io/rentalplus-web/
+- `github-demo/` es la copia que se subió: las páginas en `.html` con `noindex`, para que Google no la confunda con rentalplus.org. En la demo el formulario no envía.
