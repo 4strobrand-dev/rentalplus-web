@@ -502,3 +502,6 @@ p,li,summary{text-wrap:pretty}
 /* Fotos de tarjetas: todas con la misma proporción y sin deformarse */
 .card.serv img{width:100%;height:auto;aspect-ratio:7/5;object-fit:cover}
 
+/* Planes sin precio: el precio depende del país */
+.precio-pais{display:inline-flex;align-items:center;gap:8px;margin:18px 0 4px;padding:8px 14px;border-radius:999px;background:var(--orange-soft);color:var(--navy);font-weight:600;font-size:.9rem}
+.precio-pais .icon{width:17px;height:17px;color:var(--orange)}
