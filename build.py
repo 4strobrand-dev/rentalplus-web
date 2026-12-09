@@ -228,7 +228,6 @@ PLAN_ITEMS = [
     "Defensa jurídica ante impagos",
 ]
 SOLO_PREMIUM = [
-    "Cobro garantizado los primeros días del mes, pague o no el inquilino",
     "Seguro antiocupación",
     "Adelanto de rentas",
 ]
@@ -254,7 +253,7 @@ def tarjetas_planes(completo=False):
       <div class="plan reveal">
         <h3>Plan Estándar</h3>
         <p>Toda la gestión del alquiler, sin preocupaciones.</p>
-        <div class="precio">9 %<small> de la renta mensual</small></div>
+        <div class="precio-pais">{i("globe")}Precio según tu país</div>
         <ul>{lista(False)}</ul>
         {mas()}
         <a class="btn btn-ghost" href="contacto.php?plan=estandar#formulario">Contratar Estándar {i("arrow")}</a>
@@ -262,8 +261,8 @@ def tarjetas_planes(completo=False):
       <div class="plan top reveal">
         <span class="tag">MÁS COMPLETO</span>
         <h3>Plan Premium</h3>
-        <p>Cobras siempre a principios de mes, pague o no el inquilino.</p>
-        <div class="precio">11 %<small> de la renta mensual</small></div>
+        <p>La máxima protección para tu alquiler.</p>
+        <div class="precio-pais">{i("globe")}Precio según tu país</div>
         <ul>{lista(True)}</ul>
         {mas()}
         <a class="btn btn-primary" href="contacto.php?plan=premium#formulario">Contratar Premium {i("arrow")}</a>
@@ -275,7 +274,7 @@ def tarjetas_planes(completo=False):
 def inicio():
     ventajas = [
         ("user-check", "Inquilinos verificados", "Analizamos solvencia y referencias antes de firmar."),
-        ("euro", "Cobro garantizado", "Con el Plan Premium cobras a principios de mes, pague o no el inquilino."),
+        ("euro", "Cobros protegidos", "Garantías de impago en todos los planes y, con el Premium, adelanto de rentas."),
         ("shield", "Seguro antiocupación", "Tu vivienda protegida durante todo el alquiler."),
         ("scale", "Defensa jurídica", "Asesoría legal continua y defensa ante impagos."),
     ]
@@ -285,8 +284,8 @@ def inicio():
         ("reparaciones.webp", "wrench", "Reparaciones e incidencias", "Pintura, fontanería, electricidad… nosotros lo coordinamos y tú solo recibes el aviso."),
     ]
     faq = [
-        ("¿Cuánto cuesta la gestión?", "El Plan Estándar cuesta el 9 % de la renta mensual y el Plan Premium, el 11 %. La valoración del precio de alquiler es gratuita y sin compromiso."),
-        ("¿Qué pasa si el inquilino no paga?", "Todos los planes incluyen garantías de impago y defensa jurídica. Con el Plan Premium, además, cobras los primeros días de cada mes pague o no el inquilino."),
+        ("¿Cuánto cuesta la gestión?", "El precio y los servicios de cada plan dependen del país donde esté tu vivienda. Cuéntanos tu caso y te enviamos una propuesta; la valoración del precio de alquiler es gratuita y sin compromiso."),
+        ("¿Qué pasa si el inquilino no paga?", "Todos los planes incluyen garantías de impago y defensa jurídica. El Plan Premium suma seguro antiocupación y adelanto de rentas."),
         ("¿Cómo elegís al inquilino?", "Revisamos su documentación, su solvencia y sus referencias antes de proponértelo. Solo firmamos con inquilinos que pasan el análisis."),
         ("¿Puedo seguir mi alquiler?", "Sí. Tienes una app de propietario para ver cobros, liquidaciones e incidencias, y estarás siempre informado."),
         ("¿Dónde trabajáis?", "Nuestras oficinas centrales están en Madrid y, como parte del Grupo Realtyplus, contamos con equipos en varios países."),
@@ -382,8 +381,8 @@ def inicio():
   <div class="wrap">
     <div class="sec-head center reveal">
       <span class="eyebrow">Planes</span>
-      <h2>Precios claros, sin sorpresas</h2>
-      <p class="lead">Elige cuánto quieres despreocuparte. Sin costes ocultos.</p>
+      <h2>Dos planes, a tu medida</h2>
+      <p class="lead">Elige cuánto quieres despreocuparte. El precio y los servicios se adaptan a cada país.</p>
     </div>
     {tarjetas_planes()}
     <p class="nota" style="text-align:center"><a class="link-arrow" href="planes.php">Ver la comparativa completa {i("arrow")}</a></p>
@@ -402,7 +401,7 @@ def inicio():
 {cta()}
 '''
     pagina("index.php", "RentalPlus | Gestión de alquiler de larga duración en Madrid",
-           "Gestionamos tu alquiler de larga duración: inquilinos verificados, contrato, cobro garantizado y defensa jurídica. Valoración gratuita. Planes desde el 9 %.",
+           "Gestionamos tu alquiler de larga duración: inquilinos verificados, contrato, gestión de cobros y defensa jurídica. Valoración gratuita.",
            cuerpo, extra_head=f'<script type="application/ld+json">{json.dumps(faq_schema, ensure_ascii=False)}</script>')
 
 def servicios():
@@ -489,14 +488,13 @@ def servicios():
 
 def planes():
     cuerpo = f'''
-{page_hero('Planes a la medida de tus <span class="acento">necesidades</span>', "Dos planes, precios claros. Elige cuánto quieres despreocuparte.", "Planes", "il-planes.webp", ("Elegir mi plan", "#planes"))}
+{page_hero('Planes a la medida de tus <span class="acento">necesidades</span>', "Dos planes según cuánto quieres despreocuparte. El precio y los servicios se adaptan a tu país.", "Planes", "il-planes.webp", ("Elegir mi plan", "#planes"))}
 
 <section id="planes">
   <div class="wrap">
     {tarjetas_planes(completo=True)}
     <div class="nota">
-      <p><b>Condiciones:</b> para las garantías de impago debe haberse producido el impago de la renta; para el cambio de cerradura, además, el desahucio del inmueble.
-      Indemnización de hasta 200 € por recibo impagado (titularidad del arrendador). Hasta 1.500 € (solo residencial, sin franquicia).</p>
+      <p><b>Importante:</b> el precio, los servicios incluidos y las coberturas de cada plan varían según el país donde esté tu vivienda. Te confirmamos las condiciones exactas en tu propuesta personalizada.</p>
     </div>
   </div>
 </section>
@@ -504,8 +502,8 @@ def planes():
 {bloque_pasos()}
 {cta("¿No sabes qué plan elegir?", "Cuéntanos sobre tu vivienda y te recomendamos el plan que mejor encaja.")}
 '''
-    pagina("planes.php", "Planes y precios de gestión de alquiler | RentalPlus",
-           "Plan Estándar (9 % de la renta) y Plan Premium (11 %) con cobro garantizado, seguro antiocupación y adelanto de rentas. Compara qué incluye cada uno.",
+    pagina("planes.php", "Planes de gestión de alquiler | RentalPlus",
+           "Plan Estándar y Plan Premium: gestión completa del alquiler, garantías de impago, seguro antiocupación y adelanto de rentas. Compara qué incluye cada uno.",
            cuerpo, "piso-luminoso.webp")
 
 def nosotros():
