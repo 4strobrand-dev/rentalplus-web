@@ -505,3 +505,22 @@ p,li,summary{text-wrap:pretty}
 /* Planes sin precio: el precio depende del país */
 .precio-pais{display:inline-flex;align-items:center;gap:8px;margin:18px 0 4px;padding:8px 14px;border-radius:999px;background:var(--orange-soft);color:var(--navy);font-weight:600;font-size:.9rem}
 .precio-pais .icon{width:17px;height:17px;color:var(--orange)}
+/* Selector de idioma ES / EN */
+.idioma{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-shrink:0}
+.idioma a{font-size:.78rem;font-weight:700;letter-spacing:.04em;padding:6px 10px;border-radius:999px;color:var(--navy);line-height:1}
+.idioma a:hover{color:var(--orange)}
+.idioma a.on{background:var(--navy);color:#fff}
+.inicio .header:not(.scrolled) .idioma{border-color:rgba(255,255,255,.35)}
+.inicio .header:not(.scrolled) .idioma a{color:#fff}
+.inicio .header:not(.scrolled) .idioma a.on{background:#fff;color:var(--navy)}
+@media (max-width:480px){.idioma a{padding:6px 8px}}
+.nav a{white-space:nowrap}
+/* Cabecera con selector de idioma: que todo quepa en una línea */
+@media (max-width:1520px){.header-cta .red{display:none}}
+@media (max-width:1280px){.header-cta .area{display:none}.header .wrap{gap:16px}.nav{gap:2px}}
+@media (max-width:1180px) and (min-width:901px){.nav a{padding:9px 10px;font-size:.9rem}.header-cta .btn{padding:12px 18px}}
+@media (max-width:1000px) and (min-width:901px){.header-cta .btn{display:none}}
+@media (max-width:400px){.logo img{height:27px}.header .wrap{gap:10px}.header-cta{gap:6px}.idioma a{padding:6px 7px;font-size:.74rem}}
+@media (max-width:960px) and (min-width:901px){.nav a{padding:8px 7px;font-size:.86rem}.logo img{height:32px}}
+@media (max-width:340px){.logo img{height:22px}}
+.contacto-grid>*{min-width:0}.dato b{overflow-wrap:anywhere}
