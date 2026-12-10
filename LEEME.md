@@ -5,6 +5,8 @@ Inicio con banner a pantalla completa (foto aérea de Madrid al atardecer, menú
 **Estilo v3 (menos genérico):** fondo claro con toques melocotón, personajes 3D ilustrados (Gemini), tarjetas con círculos de icono de colores, método en 5 pasos numerados, «¿Por qué elegir RentalPlus?» con ilustración y franja naranja de llamada a la acción. Las páginas interiores tienen un banner claro con el texto a la izquierda y una ilustración 3D a la derecha.
 Todas las fotos e ilustraciones son nuevas, generadas con Gemini. Cada foto tiene una escena y unos colores distintos (fondo azul marino, calle de Madrid, puerta verde, fondo terracota, parque, armario de llaves) para que no parezcan la misma; las versiones anteriores están en `fotos-gemini/anteriores/`.
 En Planes se ven las 5 cosas principales y los extras del Premium; el resto se despliega con «Ver los 13 servicios más incluidos».
+**Dos idiomas:** español en la raíz e inglés en `en/`, con un selector ES / EN en la cabecera. Las traducciones están en `textos-en.json` y `build.py` avisa si falta alguna.
+**Planes sin precio:** el precio y los servicios dependen del país, y ya no se menciona el cobro a principios de mes.
 Colores: azul marino `#13294B` + el naranja del logo `#F76F31`, sobre fondo claro.
 **Se eliminó todo lo turístico**: la página Turístico, la tarjeta del Inicio y las frases que lo mencionaban.
 
@@ -15,6 +17,8 @@ Colores: azul marino `#13294B` + el naranja del logo `#F76F31`, sobre fondo clar
 | `build.py` | Genera la web. Aquí están todos los textos y los datos de contacto. |
 | `assets/` | Estilos (`css/style.css`), interacciones (`js/main.js`), fotos y logos (`img/`). |
 | `sitio/` | **La web lista para subir.** Se genera con `build.py`; no la edites a mano. |
+| `textos-en.json` | Traducciones al inglés (texto en español → texto en inglés). |
+| `INSTRUCCIONES-TECNOLOGIA.md` | Instrucciones de subida para el equipo de Tecnología. |
 | `ver.py` | Vista previa en local: http://localhost:8791 |
 | `fotos-gemini/` | Fotos nuevas generadas con Gemini, en tamaño completo (las de la web son versiones WebP ligeras en `assets/img/`). |
 | `ilustraciones/` | Ilustraciones 3D en tamaño completo (las de la web son `assets/img/il-*.webp`, con fondo transparente). |
@@ -53,8 +57,7 @@ Ya incluye título y descripción propios en cada página, `lang="es"`, un h1 po
 ## Pendiente
 
 - [ ] **WhatsApp:** pon el número en `WHATSAPP` dentro de `build.py`. Mientras esté vacío, no aparece el botón.
-- [ ] **Precios:** confirmar que el 9 % y el 11 % son «de la renta mensual» y si llevan IVA.
-- [ ] **Textos legales:** política de privacidad y aviso legal.
+- [ ] **Textos legales:** política de privacidad y aviso legal, en español y en inglés.
 - [ ] **Reseñas reales:** no se pusieron testimonios inventados. Cuando haya reseñas de Google, se añade una sección.
 - [ ] Decidir si el enlace «Área de clientes» se queda en el menú.
 

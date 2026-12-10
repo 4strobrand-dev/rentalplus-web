@@ -5,7 +5,7 @@ Uso:  python3 build.py
 Sube todo el contenido de sitio/ al hosting (mismo sitio que la web actual).
 Las páginas mantienen los nombres .php de la web actual para no romper enlaces.
 """
-import json, shutil, time
+import json, re, html as htmlmod, shutil, time
 VERSION = str(int(time.time()))  # evita que el navegador use CSS/JS viejos
 from pathlib import Path
 
@@ -43,6 +43,7 @@ def cabecera(actual):
     <a class="logo" href="index.php" aria-label="RentalPlus, inicio"><img class="logo-osc" src="assets/img/logo-oscuro.png" alt="RentalPlus" width="900" height="137"><img class="logo-bla" src="assets/img/logo-blanco.png" alt="" width="900" height="137"></a>
     <nav class="nav" id="menu">{links}<a class="solo-movil" href="{AREA_CLIENTES}">Área de clientes</a></nav>
     <div class="header-cta">
+      <div class="idioma" role="group" aria-label="Idioma / Language">__IDIOMA__</div>
       <a class="red" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{i("instagram")}</a>
       <a class="red" href="{FACEBOOK}" target="_blank" rel="noopener" aria-label="Facebook">{i("facebook")}</a>
       <a class="area" href="{AREA_CLIENTES}">{i("lock")} Área de clientes</a>
@@ -118,6 +119,7 @@ def pagina(archivo, titulo, descripcion, cuerpo, imagen="banner.webp", extra_hea
 <title>{titulo}</title>
 <meta name="description" content="{descripcion}">
 <link rel="canonical" href="{url}">
+__HREFLANG__
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RentalPlus">
 <meta property="og:title" content="{titulo}">
@@ -145,7 +147,56 @@ def pagina(archivo, titulo, descripcion, cuerpo, imagen="banner.webp", extra_hea
 </body>
 </html>
 '''
-    (SALIDA / archivo).write_text(html, encoding="utf-8")
+    alt = "" if archivo == "index.php" else archivo
+    hreflang = (f'<link rel="alternate" hreflang="es" href="{DOMINIO}/{alt}">\n'
+                f'<link rel="alternate" hreflang="en" href="{DOMINIO}/en/{alt}">\n'
+                f'<link rel="alternate" hreflang="x-default" href="{DOMINIO}/{alt}">')
+    html = html.replace("__HREFLANG__", hreflang)
+    es = html.replace("__IDIOMA__", f'<a class="on" aria-current="true">ES</a><a href="en/{archivo}" lang="en" hreflang="en">EN</a>')
+    (SALIDA / archivo).write_text(es, encoding="utf-8")
+    en = html.replace("__IDIOMA__", f'<a href="../{archivo}" lang="es" hreflang="es">ES</a><a class="on" aria-current="true">EN</a>')
+    (SALIDA / "en").mkdir(exist_ok=True)
+    (SALIDA / "en" / archivo).write_text(a_ingles(en, alt), encoding="utf-8")
+
+# ---------- Versión en inglés (sitio/en/) ----------
+# Los textos están en textos-en.json: clave = texto en español, valor = texto en inglés.
+TEXTOS_EN = {k: v for k, v in json.loads((RAIZ / "textos-en.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
+FALTAN = set()
+_LETRA = re.compile(r"[A-Za-zÁÉÍÓÚáéíóúñÑ]")
+
+def _t(texto):
+    limpio = htmlmod.unescape(texto.strip())
+    if not limpio or (limpio not in TEXTOS_EN and not _LETRA.search(limpio)):
+        return texto
+    if limpio not in TEXTOS_EN:
+        FALTAN.add(limpio); return texto
+    ini = texto[:len(texto) - len(texto.lstrip())]; fin = texto[len(texto.rstrip()):]
+    return ini + htmlmod.escape(TEXTOS_EN[limpio], quote=False) + fin
+
+def _ld(o):
+    if isinstance(o, dict): return {k: (v if k in ("@context", "@type", "url", "logo", "sameAs", "email", "telephone", "postalCode", "addressCountry") else _ld(v)) for k, v in o.items()}
+    if isinstance(o, list): return [_ld(v) for v in o]
+    if isinstance(o, str) and not o.startswith("http"):
+        return TEXTOS_EN.get(o, o) if " " in o else o
+    return o
+
+def a_ingles(doc, alt):
+    partes = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", doc, flags=re.S)
+    for n, trozo in enumerate(partes):
+        if trozo.startswith("<script") and 'application/ld+json' in trozo:
+            cuerpo = trozo[trozo.index(">") + 1:-len("</script>")]
+            partes[n] = trozo[:trozo.index(">") + 1] + json.dumps(_ld(json.loads(cuerpo)), ensure_ascii=False) + "</script>"
+        elif not trozo.startswith(("<script", "<style")):
+            trozo = re.sub(r">([^<]+)<", lambda m: ">" + _t(m.group(1)) + "<", trozo)
+            trozo = re.sub(r'\b(alt|aria-label|title|placeholder|value)="([^"]*)"', lambda m: f'{m.group(1)}="{_t(m.group(2))}"', trozo)
+            trozo = re.sub(r'(<meta (?:name|property)="(?:description|og:title|og:description)" content=")([^"]*)"', lambda m: m.group(1) + _t(m.group(2)) + '"', trozo)
+            partes[n] = trozo
+    doc = "".join(partes)
+    doc = doc.replace('<html lang="es">', '<html lang="en">').replace('content="es_ES"', 'content="en_GB"')
+    doc = doc.replace(f'<link rel="canonical" href="{DOMINIO}/{alt}">', f'<link rel="canonical" href="{DOMINIO}/en/{alt}">')
+    doc = doc.replace(f'<meta property="og:url" content="{DOMINIO}/{alt}">', f'<meta property="og:url" content="{DOMINIO}/en/{alt}">')
+    doc = re.sub(r'(src|href|action)="assets/', r'\1="../assets/', doc)
+    return doc
 
 # ---------- Bloques reutilizables ----------
 
@@ -622,7 +673,7 @@ def extras():
     paginas = ["", "tradicional.php", "planes.php", "nosotros.php", "contacto.php"]
     (SALIDA / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{DOMINIO}/{p}</loc></url>\n" for p in paginas) + "</urlset>\n", encoding="utf-8")
+        + "".join(f"  <url><loc>{DOMINIO}/{pre}{p}</loc></url>\n" for pre in ("", "en/") for p in paginas) + "</urlset>\n", encoding="utf-8")
     (SALIDA / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMINIO}/sitemap.xml\n", encoding="utf-8")
     (SALIDA / ".htaccess").write_text(
         "# Lo turístico ya no forma parte de RentalPlus: se redirige a la gestión de larga duración\n"
@@ -647,3 +698,6 @@ if __name__ == "__main__":
     legal("privacidad.php", "Política de privacidad"); legal("aviso-legal.php", "Aviso legal")
     extras()
     print("Listo:", sorted(p.name for p in SALIDA.iterdir()))
+    if FALTAN:
+        print("\nAVISO: faltan estas traducciones en textos-en.json (salen en español en /en/):")
+        for t in sorted(FALTAN): print("  -", t)
