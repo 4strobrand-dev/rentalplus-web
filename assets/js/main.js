@@ -1,5 +1,6 @@
 // RentalPlus — interacciones básicas
 (() => {
+  const EN = document.documentElement.lang === 'en';
   const header = document.querySelector('.header');
   const onScroll = () => header.classList.toggle('scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -35,19 +36,20 @@
       if (d) {
         if (d.ciudad) form.ciudad.value = d.ciudad;
         if (d.tipo) form.tipo.value = d.tipo;
-        form.asunto.value = 'Quiero una valoración gratuita';
-        if (d.renta) form.mensaje.value = `Renta que espero: ${d.renta}.\n`;
+        form.asunto.value = EN ? "I'd like a free valuation" : 'Quiero una valoración gratuita';
+        if (d.renta) form.mensaje.value = EN ? `Expected rent: ${d.renta}.\n` : `Renta que espero: ${d.renta}.\n`;
         sessionStorage.removeItem('rp-valora');
       }
     } catch (e) {}
     // Si vienen desde el botón de un plan, lo apuntamos en el asunto
     const plan = new URLSearchParams(location.search).get('plan');
-    if (plan) form.asunto.value = 'Quiero contratar el Plan ' + (plan === 'premium' ? 'Premium' : 'Estándar');
+    if (plan) form.asunto.value = EN ? `I'd like the ${plan === 'premium' ? 'Premium' : 'Standard'} Plan` : 'Quiero contratar el Plan ' + (plan === 'premium' ? 'Premium' : 'Estándar');
     form.addEventListener('submit', () => {
       const extra = [
         form.telefono.value && `Teléfono: ${form.telefono.value}`,
         form.ciudad.value && `Ciudad del inmueble: ${form.ciudad.value}`,
         form.tipo.value && `Tipo de inmueble: ${form.tipo.value}`,
+        EN && 'Idioma de la web: inglés',
       ].filter(Boolean).join('\n');
       if (extra && !form.mensaje.value.includes('Ciudad del inmueble:')) form.mensaje.value += `\n\n${extra}`;
     });
@@ -55,7 +57,7 @@
 
   // Vídeo de YouTube: solo se carga al pulsar
   document.querySelectorAll('[data-yt]').forEach(b => b.addEventListener('click', () => {
-    b.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1" title="Vídeo de RentalPlus" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:28px"></iframe>`;
+    b.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1" title="${EN ? 'RentalPlus video' : 'Vídeo de RentalPlus'}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:28px"></iframe>`;
   }));
 
   // Asegura que se llega al formulario cuando se viene desde otro botón
